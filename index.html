@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificador de Idade</title>
+</head>
+
+<body>
+    <header>
+        <h1>Verificador de Idade (2026)</h1>
+    </header>
+    <main>
+        <label for="nome">Digite seu primeiro nome:</label>
+        <input type="text" id="nome" placeholder="Davi">
+        <label for="idade">Digite sua idade:</label>
+        <input type="text" id="idade" placeholder="Ex:20">
+        <button id="calcular">Calcular</button>
+        <p id="resultado">
+            ---
+        </p>
+    </main>
+</body>
+<script>
+    const inputNome = document.getElementById("nome")
+    const inputIdade = document.getElementById("idade")
+    const btnCalcular = document.getElementById("calcular")
+    const resultado = document.getElementById("resultado")
+
+    
+        function imprimir(statusBeber, statusDirigir, statusVoltarEx) {
+    let resultB = statusBeber ? "Permitido" : "Proibido";
+    let resultD = statusDirigir ? "Permitido" : "Proibido";
+    let resultV = statusVoltarEx ? "Permitido" : "Proibido";
+    resultado.innerHTML = `Beber: ${resultB}<br>Dirigir: ${resultD}<br>Voltar com o Ex: ${resultV}`;
+
+    console.log(resultB, resultD, resultV)
+}   
+
+
+    function calcular() {
+        let nome = inputNome.value.trim().toLowerCase();
+        let statusBeber = true;
+        let statusDirigir = true;
+        let statusVoltarEx = false;
+
+        if (nome === "alana") {
+            statusBeber = false;
+            statusDirigir = true;
+            statusVoltarEx = false;
+        } else if (Number(inputIdade.value) >= 18) {
+            statusBeber = true;
+            statusDirigir = true;
+            statusVoltarEx = false;
+        } else {
+            statusBeber = false;
+            statusDirigir = false;
+            statusVoltarEx = false;
+        }
+
+        inputNome.value = "";
+        imprimir(statusBeber, statusDirigir, statusVoltarEx);
+    }
+    btnCalcular.addEventListener("click", calcular)
+</script>
+
+</html>
