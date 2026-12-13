@@ -53,11 +53,11 @@
         } else if (Number(inputIdade.value) >= 18) {
             statusBeber = true;
             statusDirigir = true;
-            statusVoltarEx = false;
+            statusVoltarEx = true;
         } else {
             statusBeber = false;
             statusDirigir = false;
-            statusVoltarEx = false;
+            statusVoltarEx = true;
         }
         imprimir(statusBeber, statusDirigir, statusVoltarEx);
     }
