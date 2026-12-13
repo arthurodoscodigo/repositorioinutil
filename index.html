@@ -30,9 +30,9 @@
 
     
         function imprimir(statusBeber, statusDirigir, statusVoltarEx) {
-    let resultB = statusBeber ? "Permitido" : "Proibido";
-    let resultD = statusDirigir ? "Permitido" : "Proibido";
-    let resultV = statusVoltarEx ? "Permitido" : "Proibido";
+    let resultB = statusBeber ? "Permitido" : "Não pode";
+    let resultD = statusDirigir ? "Permitido" : "Não pode";
+    let resultV = statusVoltarEx ? "Não pode" : "Nem se ele(a) quisesse";
     resultado.innerHTML = `Beber: ${resultB}<br>Dirigir: ${resultD}<br>Voltar com o Ex: ${resultV}`;
 
     console.log(resultB, resultD, resultV)
@@ -43,12 +43,13 @@
         let nome = inputNome.value.trim().toLowerCase();
         let statusBeber = true;
         let statusDirigir = true;
-        let statusVoltarEx = false;
+        let statusVoltarEx = true;
 
         if (nome === "alana") {
             statusBeber = false;
             statusDirigir = false;
             statusVoltarEx = false;
+           
         } else if (Number(inputIdade.value) >= 18) {
             statusBeber = true;
             statusDirigir = true;
@@ -58,8 +59,6 @@
             statusDirigir = false;
             statusVoltarEx = false;
         }
-
-        inputNome.value = "";
         imprimir(statusBeber, statusDirigir, statusVoltarEx);
     }
     btnCalcular.addEventListener("click", calcular)
